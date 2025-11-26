@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSINT Search Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">🕵️</div>
+                <div class="logo-text">OSINT Search</div>
+            </div>
+            <div class="controls">
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <span class="theme-icon">🌙</span>
+                    <span class="theme-text">Dark Mode</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="dashboard">
+            <div class="search-panel">
+                <h2 class="panel-title">OSINT Database Search</h2>
+                <div class="input-group">
+                    <input type="text" id="searchInput" 
+                           placeholder="Enter email, name, domain, phone number..."
+                           onkeypress="handleEnter(event)">
+                    <button class="search-btn" onclick="performSearch()">Search</button>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalSearches">0</div>
+                        <div class="stat-label">Total Searches</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="freeRequests">100</div>
+                        <div class="stat-label">Free Requests</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="lastSearch">Never</div>
+                        <div class="stat-label">Last Search</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="history-panel">
+                <div class="panel-header">
+                    <h3 class="panel-title">Search History</h3>
+                    <button class="btn-secondary" onclick="clearHistory()">Clear All</button>
+                </div>
+                <div id="historyList" class="history-list"></div>
+            </div>
+        </div>
+
+        <div class="results-section">
+            <div class="results-header">
+                <h3 class="results-title">Search Results</h3>
+                <div class="results-actions">
+                    <button class="btn-icon" onclick="downloadResults()">
+                        📥 Download
+                    </button>
+                    <button class="btn-icon" onclick="clearResults()">
+                        🗑️ Clear
+                    </button>
+                </div>
+            </div>
+            <div id="resultsContent" class="results-content">
+                <div class="empty-state">
+                    <div class="empty-icon">🕵️</div>
+                    <h3>OSINT Search Platform</h3>
+                    <p>Enter a search query to begin your investigation</p>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div>OSINT Search Platform</div>
+            <div class="credits">Powered by OSINTHive API • Secure OSINT Investigations</div>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
